@@ -9,7 +9,9 @@ local function isPedAimedAtPlayer()
 end
 
 local function inSphere(coords, zone)
-    return #(coords - zone.coords) <= zone.radius
+    local dx = coords.x - zone.coords.x
+    local dy = coords.y - zone.coords.y
+    return (dx * dx + dy * dy) <= (zone.radius * zone.radius)
 end
 
 local function resolveZone(coords)
@@ -113,6 +115,15 @@ CreateThread(function()
 
         Wait(0)
     end
+end)
+
+exports('GetHotzoneById', function(zoneId)
+    for _, zone in ipairs(Config.Zones.hot or {}) do
+        if zone.id == zoneId then
+            return zone
+        end
+    end
+    return nil
 end)
 
 exports('GetCurrentZoneType', function()

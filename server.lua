@@ -32,3 +32,12 @@ end)
 exports('GetPlayerZone', function(source)
     return playerZones[source] or { type = 'world', id = nil, name = 'Open World PvP' }
 end)
+
+exports('GetHotzoneById', function(zoneId)
+    for _, zone in ipairs((Config.Zones and Config.Zones.hot) or {}) do
+        if zone.id == zoneId then
+            return zone
+        end
+    end
+    return nil
+end)
