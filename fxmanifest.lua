@@ -2,6 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 
 name 'pvp-zones'
+author 'openlewa'
 description 'Safe/Hot/Event zone system for PvP server'
 version '1.0.0'
 
